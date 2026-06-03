@@ -17,3 +17,7 @@ app.listen(3000, () => {
   console.log("✅ API Academia rodando em http://localhost:3000");
   console.log("📡 Rotas: GET/POST /alunos, GET/PUT/DELETE /alunos/:id");
 });
+
+// Minha parte
+import { errorHandler } from "./middlewares/errorHandler";
+app.use(errorHandler);

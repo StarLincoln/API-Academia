@@ -33,13 +33,14 @@ export class AlunoModel extends JsonRepository<Aluno> {
         super("dados/alunos.json", Aluno.fromJSON);
     // ↑ passa o caminho E a função de conversão!
     }
-    async criar(dados: CriarAlunoDTO): Promise<Aluno> {
+
+    async criar(dados: CriarAlunoDTO): Promise<void> {
     Aluno.validar(dados);  // validação na CLASSE!
     const aluno = new Aluno(0, dados.nome, dados.email, dados.plano, dados.mensalidade);
     return this.adicionar(aluno);
   }
 
-  async atualizarAluno(id, dados: AtualizarAlunoDTO): Promise<Aluno> {
+  async atualizarAluno(id: number, dados: AtualizarAlunoDTO): Promise<void> {
     return this.atualizar(id, dados);
   }
 }
