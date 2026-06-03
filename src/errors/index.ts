@@ -17,7 +17,7 @@
 // Exporte as 3!
 // ============================================================
 
-class AppError extends Error {
+export class AppError extends Error {
     statusCode: number
 
     constructor(statusCode: number, message: string) {
@@ -27,13 +27,13 @@ class AppError extends Error {
     }
 }
 
-class NotFoundError extends AppError {
+export class NotFoundError extends AppError {
     constructor(recurso: string){
         super(404, recurso+" não encontrado")
     }
 }
 
-class ValidationError extends AppError {
+export class ValidationError extends AppError {
     public erros: string[]
 
     constructor(erros: string[]) {
