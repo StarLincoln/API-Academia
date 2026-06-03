@@ -17,3 +17,27 @@
 // Exporte as 3!
 // ============================================================
 
+class AppError extends Error {
+    statusCode: number
+
+    constructor(statusCode: number, message: string) {
+        super(message)
+        this.name = "AppError"
+        this.statusCode = statusCode
+    }
+}
+
+class NotFoundError extends AppError {
+    constructor(recurso: string){
+        super(404, recurso+" não encontrado")
+    }
+}
+
+class ValidationError extends AppError {
+    public erros: string[]
+
+    constructor(erros: string[]) {
+        super(400, "Dados inválidos")
+        this.erros = erros
+    }
+}
